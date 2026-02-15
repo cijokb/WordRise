@@ -1,0 +1,81 @@
+.app-footer {
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-secondary);
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+    position: relative;
+    z-index: 10;
+}
+
+.day-counter {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+}
+
+.day-label {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.day-number {
+    font-size: 1.25rem;
+    font-weight: 700;
+    background: var(--bg-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.footer-icons {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.icon-button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: var(--bg-pill);
+    cursor: pointer;
+    font-size: 1.125rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.icon-button:hover {
+    background: var(--bg-pill-active);
+    transform: scale(1.05);
+    box-shadow: var(--shadow-glow);
+}
+
+.icon-button:active {
+    transform: scale(0.95);
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+    .app-footer {
+        padding: 1rem 1.5rem;
+    }
+
+    .day-label {
+        font-size: 0.8125rem;
+    }
+
+    .day-number {
+        font-size: 1.125rem;
+    }
+
+    .icon-button {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+    }
+}
