@@ -4,6 +4,7 @@ const STORAGE_KEYS = {
     THEME: 'theme',
     LAST_VISIT: 'lastVisit',
     FAVORITES: 'favorites',
+    STREAK: 'streak',
 } as const;
 
 /**
@@ -65,6 +66,54 @@ export function saveLastVisit(): void {
 export function loadLastVisit(): Date | null {
     const dateString = localStorage.getItem(STORAGE_KEYS.LAST_VISIT);
     return dateString ? new Date(dateString) : null;
+}
+
+/**
+ * Get current streak
+ */
+export function getStreak(): number {
+    const streak = localStorage.getItem(STORAGE_KEYS.STREAK);
+    return streak ? parseInt(streak, 10) : 0;
+}
+
+/**
+ * Update streak based on last visit
+ * Should be called on app start
+ */
+export function updateStreak(): number {
+    const lastVisit = loadLastVisit();
+    const currentStreak = getStreak();
+    const today = new Date();
+
+    // Reset time components for accurate day comparison
+    const todayDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+    if (!lastVisit) {
+        // First visit
+        saveLastVisit();
+        localStorage.setItem(STORAGE_KEYS.STREAK, '1');
+        return 1;
+    }
+
+    const lastVisitDate = new Date(lastVisit.getFullYear(), lastVisit.getMonth(), lastVisit.getDate());
+    const diffTime = Math.abs(todayDate.getTime() - lastVisitDate.getTime());
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+    if (diffDays === 0) {
+        // Already visited today, keep streak
+        return currentStreak;
+    } else if (diffDays === 1) {
+        // Visited yesterday, increment streak
+        const newStreak = currentStreak + 1;
+        saveLastVisit();
+        localStorage.setItem(STORAGE_KEYS.STREAK, newStreak.toString());
+        return newStreak;
+    } else {
+        // Missed a day or more, reset streak
+        saveLastVisit();
+        localStorage.setItem(STORAGE_KEYS.STREAK, '1');
+        return 1;
+    }
 }
 
 /**

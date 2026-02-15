@@ -1,21 +1,31 @@
 import './Footer.css';
 
 interface FooterProps {
-    dayNumber: number;
+    streak: number;
+    onSettingsClick: () => void;
+    onInfoClick: () => void;
 }
 
-export default function Footer({ dayNumber }: FooterProps) {
+export default function Footer({ streak, onSettingsClick, onInfoClick }: FooterProps) {
     return (
         <footer className="app-footer">
             <div className="day-counter">
-                <span className="day-label">Day</span>
-                <span className="day-number">{dayNumber}</span>
+                <span className="day-label">Streak</span>
+                <span className="day-number">🔥 {streak}</span>
             </div>
             <div className="footer-icons">
-                <button className="icon-button" aria-label="Settings">
+                <button
+                    className="icon-button"
+                    aria-label="Settings"
+                    onClick={onSettingsClick}
+                >
                     ⚙️
                 </button>
-                <button className="icon-button" aria-label="Info">
+                <button
+                    className="icon-button"
+                    aria-label="Info"
+                    onClick={onInfoClick}
+                >
                     ℹ️
                 </button>
             </div>

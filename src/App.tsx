@@ -3,6 +3,8 @@ import Header from './components/Header';
 import LevelSelector from './components/LevelSelector';
 import WordCard from './components/WordCard';
 import Footer from './components/Footer';
+import SettingsModal from './components/SettingsModal';
+import InfoModal from './components/InfoModal';
 import type { Word } from './data/word-list-types';
 import { WordListRegistry } from './services/word-list-registry';
 import { getDailyWord, getAllLevels } from './services/word-service';
@@ -12,7 +14,7 @@ import {
   saveSelectedLevel,
   loadTheme,
   saveTheme,
-  saveLastVisit,
+  updateStreak,
   isFavorite,
   addFavorite,
   removeFavorite,
@@ -23,8 +25,10 @@ function App() {
   const [selectedLevel, setSelectedLevel] = useState<string>('A1');
   const [currentWord, setCurrentWord] = useState<Word | null>(null);
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
-  const [dayNumber, setDayNumber] = useState(1);
+  const [streak, setStreak] = useState(1);
   const [wordIsFavorite, setWordIsFavorite] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
+  const [showInfo, setShowInfo] = useState(false);
 
   const activeListId = WordListRegistry.getActiveWordListId();
   const levels = getAllLevels(activeListId);
@@ -51,13 +55,9 @@ function App() {
       saveTheme(initialTheme);
     }
 
-    // Calculate day number (days since epoch)
-    const today = new Date();
-    const daysSinceEpoch = Math.floor(today.getTime() / (1000 * 60 * 60 * 24));
-    setDayNumber(daysSinceEpoch);
-
-    // Save last visit
-    saveLastVisit();
+    // Update streak
+    const currentStreak = updateStreak();
+    setStreak(currentStreak);
 
     // Initialize offline storage
     const allWordLists = WordListRegistry.getAllWordLists();
@@ -121,7 +121,21 @@ function App() {
         )}
       </main>
 
-      <Footer dayNumber={dayNumber} />
+      <Footer
+        streak={streak}
+        onSettingsClick={() => setShowSettings(true)}
+        onInfoClick={() => setShowInfo(true)}
+      />
+
+      <SettingsModal
+        isOpen={showSettings}
+        onClose={() => setShowSettings(false)}
+      />
+
+      <InfoModal
+        isOpen={showInfo}
+        onClose={() => setShowInfo(false)}
+      />
     </div>
   );
 }
