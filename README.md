@@ -1,73 +1,67 @@
-# React + TypeScript + Vite
+# WordRise
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**WordRise** is a daily vocabulary building application designed to help users learn new words systematically. Originally focused on the Oxford 3000 list, it has evolved to support multiple word sources to enhanceyour English proficiency.
 
-Currently, two official plugins are available:
+![WordRise App](docs/images/app_mockup_main_1770974961596.png "WordRise Application Interface")
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- **Daily Word**: Learn a new word every day, curated to your selected proficiency level.
+- **CEFR Levels**: Choose from A1 (Beginner) to B2 (Upper Intermediate) levels to match your learning pace.
+- **Oxford 3000 Integration**: Utilizes the Oxford 3000 list, a collection of the most important words to know in English.
+- **Progress Tracking**: (Planned) Track your daily streaks and learned words.
+- **Dark Mode**: Toggle between light and dark themes for comfortable reading.
+- **PWA Support**: Install the app on your device for offline access and a native-like experience.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Getting Started
 
-## Expanding the ESLint configuration
+Follow these instructions to set up and run the project locally.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Prerequisites
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Node.js (v18 or higher)
+- npm or yarn
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Installation
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/cijokb/WordRise.git
+   cd WordRise
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+### Running Locally
+
+To start the development server:
+
+```bash
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open your browser and navigate to `http://localhost:5173` (or the port shown in your terminal).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Building for Production
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+To build the application for production:
+
+```bash
+npm run build
 ```
+
+This will generate the production-ready files in the `dist` directory.
+
+## Technology Stack
+
+- **React**: UI library for building the interface.
+- **TypeScript**: Static typing for better code quality and developer experience.
+- **Vite**: Fast build tool and development server.
+- **PWA**: Progressive Web App capabilities for offline support and installation.
+
+## License
+
+This project is licensed under the MIT License.
