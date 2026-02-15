@@ -1,6 +1,6 @@
 # WordRise
 
-**WordRise** is a daily vocabulary building application designed to help users learn new words systematically. Originally focused on the Oxford 3000 list, it has evolved to support multiple word sources to enhanceyour English proficiency.
+**WordRise** is a daily vocabulary building application designed to help users learn new words systematically. Originally focused on the Oxford 3000 list, it has evolved to support multiple word sources to enhance your English proficiency.
 
 ![WordRise App](docs/images/app_mockup_main_1770974961596.png "WordRise Application Interface")
 
